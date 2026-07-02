@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuaderno de Prospección — Leads QR · Jal · BCS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#0A0A0B;
+  --card:#161618;
+  --card-hover:#1C1C1F;
+  --text:#EDEAE2;
+  --text-soft:#8F8B80;
+  --border:#2B2A27;
+  --border-strong:#3D3B36;
+  --accent:#E15B3F;
+  --teal:#3FBFAC;
+  --mustard:#E0A83E;
+  --walnut:#C98B4F;
+  --indigo:#7C93E0;
+  --rose:#E0668C;
+  --olive:#8FC470;
+  --wine:#C08AD1;
+  --blue:#5CACE8;
+  --silver:#C9C4B8;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(225,91,63,0.08), transparent 60%),
+    radial-gradient(700px 500px at 90% 10%, rgba(63,191,172,0.05), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:'IBM Plex Sans', sans-serif;
+  line-height:1.5;
+  min-height:100vh;
+  padding-bottom:80px;
+}
+
+.masthead{ padding:48px 24px 28px; max-width:1080px; margin:0 auto; border-bottom:2px solid var(--border-strong); position:relative; }
+.masthead::after{ content:''; position:absolute; left:24px; right:24px; bottom:-6px; height:1px; background:repeating-linear-gradient(90deg, var(--border-strong) 0 4px, transparent 4px 9px); }
+.eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); font-weight:600; display:flex; gap:10px; align-items:center; margin-bottom:14px; }
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent); box-shadow:0 0 8px var(--accent);}
+h1{ font-family:'Fraunces', serif; font-weight:700; font-size:clamp(34px, 5.5vw, 58px); line-height:1.02; letter-spacing:-0.01em; max-width:820px; color:var(--text); }
+h1 em{ font-style:italic; font-weight:500; color:var(--accent); }
+.sub{ margin-top:16px; max-width:640px; color:var(--text-soft); font-size:15.5px; }
+.stats-row{ display:flex; gap:28px; margin-top:26px; flex-wrap:wrap; }
+.stat{ font-family:'IBM Plex Mono', monospace; }
+.stat .n{ font-size:26px; font-weight:600; color:var(--text); }
+.stat .l{ font-size:10.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-soft); }
+
+.tabs-wrap{ max-width:1080px; margin:26px auto 0; padding:0 24px; position:sticky; top:0; z-index:20; background:var(--bg); padding-top:14px; padding-bottom:14px; }
+.tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+.tab{ font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; letter-spacing:0.02em; padding:9px 14px; border:1.5px solid var(--border-strong); border-radius:3px; background:var(--card); color:var(--text); cursor:pointer; transition:all .15s ease; display:flex; align-items:center; gap:7px; white-space:nowrap; }
+.tab .sw{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.tab:hover{transform:translateY(-1px); border-color:var(--text-soft);}
+.tab.active{ background:var(--text); color:var(--bg); border-color:var(--text); }
+.tab.active .sw{outline:1.5px solid var(--bg);}
+
+.search-wrap{ max-width:1080px; margin:0 auto; padding:0 24px 4px; }
+.search-box{
+  width:100%; font-family:'IBM Plex Mono', monospace; font-size:13px;
+  background:var(--card); border:1.5px solid var(--border-strong); color:var(--text);
+  padding:10px 14px; border-radius:4px; outline:none;
+}
+.search-box::placeholder{color:var(--text-soft);}
+.search-box:focus{border-color:var(--accent);}
+
+.section{ max-width:1080px; margin:0 auto; padding:20px 24px 8px; }
+.section-head{ display:flex; align-items:baseline; gap:12px; margin:34px 0 16px; padding-bottom:8px; border-bottom:1.5px solid var(--border); flex-wrap:wrap; }
+.section-head h2{ font-family:'Fraunces', serif; font-size:24px; font-weight:600; }
+.section-head .count{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-soft); background:var(--card); border:1px solid var(--border); padding:3px 8px; border-radius:20px; }
+.section-head .state-tag{ margin-left:auto; font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-soft); }
+
+.grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:14px; }
+
+.card{ background:var(--card); border:1.5px solid var(--border); border-radius:6px; padding:16px 16px 14px; position:relative; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.card:hover{ transform:translateY(-2px); border-color:var(--border-strong); box-shadow:0 8px 24px rgba(0,0,0,0.4); background:var(--card-hover); }
+.card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px; }
+.biz-name{ font-family:'Fraunces', serif; font-weight:600; font-size:16.5px; line-height:1.2; color:var(--text); }
+.badge{ flex-shrink:0; width:26px;height:26px; border-radius:50%; display:flex;align-items:center;justify-content:center; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:700; color:#0A0A0B; }
+.rating{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-soft); margin-bottom:6px; }
+.addr{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-soft); margin-bottom:12px; line-height:1.45; }
+.actions{ display:grid; grid-template-columns:1fr 1fr; gap:6px; border-top:1px dashed var(--border); padding-top:11px; }
+.btn{ text-align:center; font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; letter-spacing:0.02em; text-transform:uppercase; padding:8px 6px; border-radius:3px; text-decoration:none; border:1.5px solid var(--border-strong); transition:all .12s ease; cursor:pointer; color:var(--text); background:transparent; }
+.btn.call{ background:var(--text); color:var(--bg); border-color:var(--text);}
+.btn.call:hover{background:var(--accent); border-color:var(--accent); color:#fff;}
+.btn.wa:hover{background:var(--teal); color:#0A0A0B; border-color:var(--teal);}
+.btn.maps:hover{background:var(--blue); color:#0A0A0B; border-color:var(--blue);}
+.btn.social:hover{background:var(--wine); color:#0A0A0B; border-color:var(--wine);}
+.btn.social.found{color:var(--text); border-color:var(--border-strong);}
+.btn.dim{opacity:0.55;}
+.empty-msg{font-family:'IBM Plex Mono', monospace; color:var(--text-soft); font-size:13px; padding:20px 0;}
+
+footer{ max-width:1080px; margin:60px auto 0; padding:24px 24px 0; border-top:2px solid var(--border-strong); }
+footer p{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-soft); max-width:660px; line-height:1.6; }
+
+@media (max-width:640px){
+  .masthead{padding:34px 18px 22px;}
+  .section{padding:0 18px;}
+  .tabs-wrap{padding:12px 18px;}
+  .search-wrap{padding:0 18px 4px;}
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="eyebrow"><span class="dot"></span>CUADERNO DE PROSPECCIÓN · JUL 2026</div>
+  <h1>Leads listos para <em>picarle al botón.</em></h1>
+  <p class="sub">Negocios reales de Quintana Roo, Jalisco y Baja California Sur, ahora cubriendo más ciudades por estado — Cancún, Playa del Carmen, Tulum y Cozumel; Guadalajara, Zapopan, Tlaquepaque y Puerto Vallarta; La Paz, Los Cabos y San José del Cabo.</p>
+  <div class="stats-row">
+    <div class="stat"><div class="n" id="stat-total">0</div><div class="l">Contactos</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">Rubros</div></div>
+    <div class="stat"><div class="n">11</div><div class="l">Ciudades</div></div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs"></div>
+</div>
+<div class="search-wrap">
+  <input class="search-box" id="searchBox" type="text" placeholder="Filtrar por nombre o ciudad...">
+</div>
+
+<div class="section" id="sections"></div>
+
+<footer>
+  <p>Datos de contacto obtenidos de fichas públicas de negocio (Google) y de sus propias redes sociales cuando fueron localizadas. Verifica el número antes de marcar en frío. El botón "Redes" abre el perfil confirmado cuando lo encontramos, o una búsqueda ya armada en Google cuando no — así no se muestra un dato inventado.</p>
+</footer>
+
+<script>
+const CATS = [
+  {id:'florerias', label:'Florerías', short:'FL', color:'var(--rose)', state:'Cancún · PDC · Tulum · Cozumel'},
+  {id:'restaurantes', label:'Restaurantes', short:'RE', color:'var(--accent)', state:'PDC · Cancún · Tulum · Cozumel'},
+  {id:'muebleria', label:'Mueblerías', short:'MB', color:'var(--walnut)', state:'Guadalajara · Zapopan · P. Vallarta'},
+  {id:'ropa', label:'Tiendas de ropa', short:'RO', color:'var(--indigo)', state:'Guadalajara · Zapopan · P. Vallarta'},
+  {id:'barberia', label:'Barberías', short:'BA', color:'var(--silver)', state:'La Paz · Cabo San Lucas · SJC'},
+  {id:'dentista', label:'Dentistas', short:'DE', color:'var(--teal)', state:'Los Cabos · SJC · La Paz'},
+  {id:'gym', label:'Gimnasios', short:'GY', color:'var(--mustard)', state:'Cancún · PDC · Tulum'},
+  {id:'eventos', label:'Salones de eventos', short:'EV', color:'var(--wine)', state:'Guadalajara · Zapopan · Tlaquepaque'},
+  {id:'gotcha', label:'Gotcha / Paintball', short:'GO', color:'var(--olive)', state:'Zona Metro Guadalajara'},
+  {id:'marketing', label:'Agencias de marketing', short:'MK', color:'var(--blue)', state:'Cancún · PDC · Guadalajara'},
+];
+
+const DATA = {
+  florerias:[
+    {name:"Send Love Cancún", addr:"Av. Miguel Hidalgo SM 92, Cancún, Q.R.", rating:"5.0 (242)", phone:"+529982285912", place:"ChIJe7GZdhgtTI8RM9KsM8bVw2A", ig:"sendlovecun", fb:"sendlovecun"},
+    {name:"Florideas Cancun", addr:"Plaza Royal Kabah, SM 55, Cancún, Q.R.", rating:"4.7 (135)", phone:"+529982873704", place:"ChIJU6WcHugrTI8Rv474jp5Efjg", ig:"floreriaflorideas", fb:"florideascancun"},
+    {name:"Florería Cancún Valentina — Suc. La Luna", addr:"Av. la Luna y Av. las Torres, SM 524, Cancún, Q.R.", rating:"5.0 (13)", phone:"+529983355579", place:"ChIJgfqZ0HorTI8RqXrsUXnojkM", ig:"valentinaarteenflores", fb:null},
+    {name:"Florería Cancún Valentina Arte en Flores", addr:"Priv. Melocotón, Cancún, Q.R.", rating:"5.0 (68)", phone:"+529983355579", place:"ChIJxwo5h62uNSQRFjN-tH7R97M", ig:"valentinaarteenflores", fb:null},
+    {name:"Florería Flamingos", addr:"Av. Yaxchilán 75, Cancún, Q.R.", rating:"4.1 (155)", phone:"+529988870345", place:"ChIJ____a3krTI8RhiLCL6D5OOQ", ig:"floreriaflamingoscancun", fb:"Floreriaflamingoscancun"},
+    {name:"Floreria Playa del Carmen", addr:"Av. Constituyentes entre 30 y 35, Playa del Carmen, Q.R.", rating:"4.9 (411)", phone:"+529842040410", place:"ChIJY0WAMSRDTo8RIi12PY-PnZc", ig:null, fb:null},
+    {name:"Flori Flowers Playa del Carmen", addr:"Av Benito Juárez, Centro, Playa del Carmen, Q.R.", rating:"4.9 (366)", phone:"+529842345387", place:"ChIJa9FttJVDTo8RTOQWuSiywys", ig:null, fb:null},
+    {name:"Corazón de Violeta Floristería", addr:"Plaza Palmeras, Carretera Federal 307, Playa del Carmen, Q.R.", rating:"4.9 (208)", phone:"+529841305775", place:"ChIJ9RKISeldTo8RfYrwE9G1Y90", ig:null, fb:null},
+    {name:"Florería Iris Playa del Carmen", addr:"Av. 28 de Julio Mza 9, La Toscana, Playa del Carmen, Q.R.", rating:"4.4 (161)", phone:"+529842312567", place:"ChIJQylZCslCTo8RL6r1WqpbDwU", ig:null, fb:null},
+    {name:"Nectaria Florería", addr:"Av Constituyentes entre 10 y 15, Centro, Playa del Carmen, Q.R.", rating:"4.1 (119)", phone:"+529848033385", place:"ChIJASlpoC9DTo8R991tnPX44u4", ig:null, fb:null},
+    {name:"Florería Secret Tulum", addr:"Av. Satélite, Tulum Centro, Tulum, Q.R.", rating:"4.9 (116)", phone:"+529841321651", place:"ChIJFfXSzXrRT48R06xthpD3xJc", ig:null, fb:null},
+    {name:"Flores del Caribe Tulum", addr:"Calle Polar Pte., Tulum Centro, Tulum, Q.R.", rating:"4.6 (23)", phone:"+529841770995", place:"ChIJ_5Smgo3XT48R7reVxJbC0UU", ig:null, fb:null},
+    {name:"Florería Alcatraz Cozumel", addr:"Av. Juárez con 55 Norte, 10 de Abril, Cozumel, Q.R.", rating:"5.0 (950)", phone:"+529871119841", place:"ChIJAzsNsGJXTo8RWfiyT5HSRoo", ig:null, fb:null},
+    {name:"Florería Evelyn (Cozumel)", addr:"Primera Sur S/N, Centro, Cozumel, Q.R.", rating:"4.4 (94)", phone:"+529878723035", place:"ChIJQ7gW9c1ZTo8RjxeYu-dmuCg", ig:null, fb:null},
+    {name:"Florería La Riviera (Cozumel)", addr:"C. 1 Sur 297, Centro, Cozumel, Q.R.", rating:"4.5 (23)", phone:"+529878690160", place:"ChIJ75eV9M1ZTo8RN3KZdg3xQLE", ig:null, fb:null},
+  ],
+  restaurantes:[
+    {name:"Kascabal", addr:"5av entre Calle 12 y 14, Playa del Carmen, Q.R.", rating:"4.8 (1,904)", phone:"+529841057456", place:"ChIJieJFhRNDTo8RLOmpsv5jcPY", ig:"kascabal", fb:null},
+    {name:"Piaggia Restaurante", addr:"Edif. IT Beach, Playa del Carmen, Q.R.", rating:"4.8 (1,404)", phone:"+529841798471", place:"ChIJp8MnuOxdTo8RvT_QNuDLI24", ig:"piaggia_mx", fb:null},
+    {name:"La Cueva del Chango", addr:"Calle 38 Nte, Playa del Carmen, Q.R.", rating:"4.6 (9,899)", phone:"+529841470271", place:"ChIJL7nomStDTo8RIij3JFRGkPA", ig:"lacuevadelchango", fb:null},
+    {name:"Lido | Cocina de Playa", addr:"Av. 1a. Norte Bis, Centro, Playa del Carmen, Q.R.", rating:"4.6 (2,986)", phone:"+529841463373", place:"ChIJX_8cQDBDTo8RFvJHrHYMKPU", ig:null, fb:null},
+    {name:"Así Restaurant & Beach Club", addr:"Calle 14 Nte, Playa del Carmen, Q.R.", rating:"4.7 (939)", phone:"+529842081698", place:"ChIJuwpAMCZDTo8RcG2zIsW9duw", ig:null, fb:null},
+    {name:"Nicoletta", addr:"Blvd. Kukulcan Km. 13.5, Zona Hotelera, Cancún, Q.R.", rating:"4.8 (4,271)", phone:"+529982516513", place:"ChIJSUEQXBopTI8RotFwtfedxdk", ig:null, fb:null},
+    {name:"Fred's | The best seafood in Cancun", addr:"Blvd. Kukulcan 14.5, Zona Hotelera, Cancún, Q.R.", rating:"4.8 (7,612)", phone:"+529982516535", place:"ChIJCaot178oTI8RZ0pdSbvuIro", ig:null, fb:null},
+    {name:"El Timon de Cancun", addr:"Av. Chichen-Itza SM 58, Cancún, Q.R.", rating:"4.6 (7,894)", phone:"+529988869891", place:"ChIJBaTExngrTI8RV3E9dU7VHvQ", ig:null, fb:null},
+    {name:"Ilios", addr:"Blvd. Kukulcan Km. 13.5, Zona Hotelera, Cancún, Q.R.", rating:"4.9 (10,423)", phone:"+529984270558", place:"ChIJkaSr2ospTI8RKlOBA25k-W8", ig:null, fb:null},
+    {name:"El Fish Fritanga", addr:"Blvd. Kukulcan, La Isla, Zona Hotelera, Cancún, Q.R.", rating:"4.5 (4,858)", phone:"+529988406216", place:"ChIJWZj5akAqTI8RC-FPVqlvNk8", ig:null, fb:null},
+    {name:"Delicia de mi Tierra Tulum", addr:"Calle Palenque, La Veleta, Tulum, Q.R.", rating:"4.8 (1,434)", phone:"+529841435023", place:"ChIJP4yu997RT48Rhe5eBeLV2Os", ig:null, fb:null},
+    {name:"Negro Huitlacoxe", addr:"Calle Andrómeda Ote, Tulum Centro, Tulum, Q.R.", rating:"4.8 (1,432)", phone:"+529843211409", place:"ChIJfaf2xQLRT48RInnRfYvU1R8", ig:null, fb:null},
+    {name:"Onyx Tulum", addr:"C. Orión Sur, Tulum Centro, Tulum, Q.R.", rating:"4.8 (4,231)", phone:"+529848049716", place:"ChIJm23qLcPXT48RzLfqeUtewpY", ig:null, fb:null},
+    {name:"El Cayuco Tulum", addr:"Guerra de Castas, Tulum Centro, Tulum, Q.R.", rating:"4.9 (1,400)", phone:"+529842362000", place:"ChIJe3NfoiTRT48RQvr51vmHAGM", ig:null, fb:null},
+    {name:"Fridas Tulum", addr:"Av Coba Norte, Tulum Centro, Tulum, Q.R.", rating:"4.7 (1,686)", phone:"+529841154811", place:"ChIJ5-3YdeTRT48Rnv7h3Jz7Pps", ig:null, fb:null},
+    {name:"La Choza Cozumel", addr:"10a Avenida Sur 216, Centro, Cozumel, Q.R.", rating:"4.5 (4,204)", phone:"+529878720958", place:"ChIJ0c0kQNJZTo8RsnDzxpbmci8", ig:null, fb:null},
+    {name:"Casa Mission", addr:"Av Lic Benito Juárez 55, Cozumel, Q.R.", rating:"4.6 (3,019)", phone:"+529876884712", place:"ChIJTxhsBTQ1o5URqKf4Pm4bs6M", ig:null, fb:null},
+    {name:"Buccanos", addr:"Carretera San Juan Km 4.5, Zona Hotelera Nte., Cozumel, Q.R.", rating:"4.6 (3,176)", phone:"+529871145607", place:"ChIJ04YADvdYTo8RyYCOU9bZ4wQ", ig:null, fb:null},
+    {name:"La Cocay", addr:"Calle 8 Nte 208, Centro, Cozumel, Q.R.", rating:"4.7 (1,316)", phone:"+529878725533", place:"ChIJHchBfMxZTo8RDwB4VwEzD1I", ig:null, fb:null},
+    {name:"Fuego Restaurant Cozumel", addr:"Rafael Melgar entre calle 2 y 4, Cozumel, Q.R.", rating:"4.8 (2,737)", phone:"+529878719770", place:"ChIJ6Ti_zntZTo8Re2244RmcMMs", ig:null, fb:null},
+  ],
+  muebleria:[
+    {name:"Furniture Placencia — Federalismo", addr:"Calz. del Federalismo Sur 390, Guadalajara, Jal.", rating:"4.5 (959)", phone:"+523331340320", place:"ChIJo7nhmv6xKIQRNSurerKFPAU", ig:null, fb:null},
+    {name:"Muebles Laffayette Esteban Loera", addr:"Calle Esteban Loera 385, Oblatos, Guadalajara, Jal.", rating:"4.5 (279)", phone:"+523336184977", place:"ChIJV2AKcIWxKIQRN8ewcgZj6Xg", ig:null, fb:null},
+    {name:"White House Furniture Mueblerías", addr:"Av. Manuel J. Clouthier 1050, Zapopan, Jal.", rating:"4.7 (722)", phone:"+523312042989", place:"ChIJ56744OOxKIQRAe1b2kpJP3g", ig:null, fb:null},
+    {name:"Muebles Doble Altura Espacios Minerva", addr:"Av. A. López Mateos Nte 17, Guadalajara, Jal.", rating:"4.6 (553)", phone:"+523336155005", place:"ChIJ7eb45G2uKIQRJKGJBzhjSaQ", ig:null, fb:null},
+    {name:"BoConcept Guadalajara", addr:"Av. Terranova, C. Jesús García 702, Guadalajara, Jal.", rating:"4.5 (65)", phone:"+523318135757", place:"ChIJq-4GcEGuKIQRN-eAMEXKHpY", ig:null, fb:null},
+    {name:"López Mateos Furniture Placencia", addr:"Av. A. López Mateos Sur 2665, Zapopan, Jal.", rating:"4.5 (749)", phone:"+523331340303", place:"ChIJSy6t0TWsKIQRoSLuum7O2_4", ig:null, fb:null},
+    {name:"Manufaktura Muebles", addr:"Av. Miguel Angel 243, La Estancia, Zapopan, Jal.", rating:"4.6 (105)", phone:"+523338133384", place:"ChIJGWFo9WauKIQRau4RqsVKk9E", ig:null, fb:null},
+    {name:"GDL Mueblerías", addr:"Periférico Norte 221, San José del Bajío, Zapopan, Jal.", rating:"4.5 (164)", phone:"+523336566904", place:"ChIJCcAmgZ6vKIQRfvuhSEyq-6I", ig:null, fb:null},
+    {name:"Muebles Doble Altura Espacios Patria", addr:"Av. Patria 1836B, Santa Isabel, Zapopan, Jal.", rating:"4.8 (695)", phone:"+523324545474", place:"ChIJrRoLfPGvKIQRRfApO6UJyJU", ig:null, fb:null},
+    {name:"Urban Placencia", addr:"Av. A. López Mateos Sur 2290, Zapopan, Jal.", rating:"4.4 (541)", phone:"+523331230423", place:"ChIJWT9k9tOtKIQRNtnoAIexmQM", ig:null, fb:null},
+    {name:"Dekora Mueblerías", addr:"J. José González Gallo 75, Puerto Vallarta, Jal.", rating:"4.6 (56)", phone:"+523221007941", place:"ChIJU4RkFmRFIYQR1XF6U0ciYb8", ig:null, fb:null},
+    {name:"Muebles Laffayette Las Juntas", addr:"Carretera a Tepic 5515, Puerto Vallarta, Jal.", rating:"4.8 (42)", phone:"+523323603432", place:"ChIJ7WzATn5HIYQRQOX1XYWDXek", ig:null, fb:null},
+    {name:"Sofateca Puerto Vallarta", addr:"Carretera Fed. Puerto Vallarta-Tepic 5739, Puerto Vallarta, Jal.", rating:"4.9 (71)", phone:"+523223037802", place:"ChIJlSx9j39FIYQRixWw7gdWops", ig:null, fb:null},
+    {name:"Muebla", addr:"Carretera a Tepic 5721, Puerto Vallarta, Jal.", rating:"5.0 (40)", phone:"+523221097024", place:"ChIJuwAb3JNFIYQRmuwTRyk3ssM", ig:null, fb:null},
+    {name:"Ashley HomeStore Vallarta", addr:"Carretera a Tepic 5751, Puerto Vallarta, Jal.", rating:"4.6 (33)", phone:"+523221992232", place:"ChIJafj9KMBFIYQRPJGyOxMTpBc", ig:null, fb:null},
+  ],
+  ropa:[
+    {name:"Félix Boutique", addr:"Av. México 2314, Ladrón de Guevara, Guadalajara, Jal.", rating:"4.8 (28)", phone:"+523330085259", place:"ChIJU0_8YxGuKIQRpJnbefFZQgo", ig:null, fb:null},
+    {name:"Mayoreo Touche", addr:"Av. Javier Mina 375, Plaza Mina, Guadalajara, Jal.", rating:"4.8 (66)", phone:"+523313457094", place:"ChIJx-zGzGaxKIQRFFPkW1_q_6M", ig:null, fb:null},
+    {name:"Verticheq Guadalajara", addr:"Pedro Moreno 495, Centro, Guadalajara, Jal.", rating:"4.6 (180)", phone:"+525581075085", place:"ChIJf1rMjXixKIQRsGrJGHOQkaw", ig:null, fb:null},
+    {name:"Jomers", addr:"C. Benito Juárez 123, Zapopan, Jal.", rating:"4.3 (1,058)", phone:"+523333112300", place:"ChIJn9O_rPGxKIQRHr3V4Is_rBk", ig:null, fb:null},
+    {name:"Lefties La Gran Plaza", addr:"Cjon. de Don Bosco 3959, Zapopan, Jal.", rating:"4.5 (3,282)", phone:"+523336210619", place:"ChIJIwTQqGKuKIQRwJlC3HlIxSQ", ig:null, fb:null},
+    {name:"Queenberry", addr:"Av. Tepeyac 1163, Chapalita Sur, Zapopan, Jal.", rating:"4.0 (301)", phone:"+523331215071", place:"ChIJI5L0GoCuKIQRLtgOrTpZQaM", ig:null, fb:null},
+    {name:"Be Unique", addr:"Av. Patria 163-L3, Prados Guadalupe, Zapopan, Jal.", rating:"5.0 (34)", phone:"+523332289980", place:"ChIJkWLNwYOvKIQR7B8OpEeZxro", ig:null, fb:null},
+    {name:"Fashion Limon", addr:"Pino Suárez 91, Zapopan, Jal.", rating:"4.5 (134)", phone:"+523338329352", place:"ChIJ_xitDbuvKIQRJzu3JjsbA6c", ig:null, fb:null},
+    {name:"Myskova Beach Boutique", addr:"Basilio Badillo 274, Zona Romántica, Puerto Vallarta, Jal.", rating:"4.8 (38)", phone:"+523222226091", place:"ChIJQc2A7UxFIYQRDzUvUm3oerE", ig:null, fb:null},
+    {name:"Sucesos", addr:"Miguel Hidalgo 113-B, Centro, Puerto Vallarta, Jal.", rating:"5.0 (18)", phone:"+523222220868", place:"ChIJz1NZF4pPIYQRT75qZBK7wPw", ig:null, fb:null},
+    {name:"Alizia Femme Couture", addr:"Plaza Caracol, Av. Los Tules 178, Puerto Vallarta, Jal.", rating:"4.3 (67)", phone:"+523222933888", place:"ChIJBe_yNHdFIYQRbEowV-Ezn50", ig:null, fb:null},
+    {name:"Jazmín Boutique", addr:"20 de Noviembre 197, Centro Pitillal, Puerto Vallarta, Jal.", rating:"4.7 (67)", phone:"+523222245162", place:"ChIJ_23ZEH5PIYQRJjVUtGvkG1o", ig:null, fb:null},
+  ],
+  barberia:[
+    {name:"Bronson Barbería", addr:"Ignacio Allende 1845, Los Olivos, La Paz, B.C.S.", rating:"4.8 (128)", phone:"+526121251170", place:"ChIJW_9lR2vTr4YRBtRZhlSx2uo", ig:null, fb:null},
+    {name:"Celebrity Barber Studio", addr:"Zona Central, La Paz, B.C.S.", rating:"5.0 (21)", phone:"+526121981694", place:"ChIJE495XwDTr4YR02fP07-fdjs", ig:null, fb:null},
+    {name:"Coria Cuts Barber Shop", addr:"C. Nayarit 347, Pueblo Nuevo, La Paz, B.C.S.", rating:"4.7 (70)", phone:"+526122022935", place:"ChIJ47_1GJDTr4YRVS6pqg4cUvw", ig:null, fb:null},
+    {name:"Barbershop LC", addr:"Unidad Indeco, La Paz, B.C.S.", rating:"4.8 (16)", phone:"+526131400869", place:"ChIJx9pCN4fTr4YRSqwaTrgTbGk", ig:null, fb:null},
+    {name:"Peluquería Blanco & Negro", addr:"Nueva Puesta del Sol, La Paz, B.C.S.", rating:"4.6 (356)", phone:"+526121461040", place:"ChIJK30cFdIsroYRAfEbry0EN_A", ig:null, fb:null},
+    {name:"Il Salon Barber Shop Centro", addr:"C. Cabo San Lucas 3716, Centro, Cabo San Lucas, B.C.S.", rating:"4.9 (467)", phone:"+526246902306", place:"ChIJw1a07tRLr4YR_W-5Mo090i4", ig:null, fb:null},
+    {name:"Il Salon Barber Shop Caribe", addr:"Av. Leona Vicario 5135, El Caribe, Cabo San Lucas, B.C.S.", rating:"4.9 (792)", phone:"+526241732262", place:"ChIJ2RcOz2pLr4YRJ-4HA-Y0wT4", ig:null, fb:null},
+    {name:"Il Salon Barber Shop Lomas del Sol", addr:"Vía Láctea esq. Sol, Col del Sol, Cabo San Lucas, B.C.S.", rating:"4.9 (516)", phone:"+526241674661", place:"ChIJuR0h-8JLr4YRzeuy3oCgKwI", ig:null, fb:null},
+    {name:"Barbershop Hombre Fades&Shaves", addr:"Calle Cabo San Lucas, frente a Steren, Cabo San Lucas, B.C.S.", rating:"4.8 (110)", phone:"+526242476770", place:"ChIJFeU5RxlLr4YRv8KXVly5O4g", ig:null, fb:null},
+    {name:"Orishas Barber Shop", addr:"Downtown, Juárez, Cabo San Lucas, B.C.S.", rating:"4.7 (97)", phone:"+526242412815", place:"ChIJzUKmhiNLr4YRc2D5nzPZaow", ig:null, fb:null},
+    {name:"Cholo Barber", addr:"Arturo Guerrero, El Zacatal, San José del Cabo, B.C.S.", rating:"5.0 (28)", phone:"+526241384516", place:"ChIJFU5KANpbr4YR8uRxrDBhi6Q", ig:null, fb:null},
+    {name:"The Barber King of Kings", addr:"Vista Hermosa, San José del Cabo, B.C.S.", rating:"5.0 (25)", phone:"+526242157479", place:"ChIJ-X9FpAZbr4YRE-KpB4jor-0", ig:null, fb:null},
+    {name:"The Classic Barbería y Salón", addr:"Plaza Antyr, Av Centenario 1121, San José del Cabo, B.C.S.", rating:"4.8 (180)", phone:"+526241990470", place:"ChIJ-TOTTJBbr4YRdRuYYOoJnuI", ig:null, fb:null},
+    {name:"B & B by Lucy", addr:"Hotel & Suites Las Palmas, San José del Cabo, B.C.S.", rating:"4.8 (62)", phone:"+526241605887", place:"ChIJS6P8oOZar4YRmttkOqCzlDY", ig:null, fb:null},
+    {name:"Barber & Blade by One&Only", addr:"Carr. Transpeninsular, Tourist Corridor, San José del Cabo, B.C.S.", rating:"4.9 (14)", phone:"+526241467000", place:"ChIJAS87w4FRr4YRsK5gmP3WDlA", ig:null, fb:null},
+  ],
+  dentista:[
+    {name:"San Lucas Dental Medic", addr:"Downtown, Cabo San Lucas, B.C.S.", rating:"5.0 (87)", phone:"+526241301398", place:"ChIJgVNDSN9Lr4YROCSq5oJGQkI", ig:null, fb:null},
+    {name:"Paradise Dental Los Cabos", addr:"Plaza Puerto Paraíso, Cabo San Lucas, B.C.S.", rating:"4.8 (106)", phone:"+526242790036", place:"ChIJTQpQ7MJLr4YRcf4wKePU7d0", ig:null, fb:null},
+    {name:"Consultorio Dental Dra. Mariana Garduño", addr:"Av. los Cabos 12, Jacarandas, Cabo San Lucas, B.C.S.", rating:"5.0 (176)", phone:"+526241224499", place:"ChIJNVuBMIc1r4YRxCgKWXR2-nw", ig:null, fb:null},
+    {name:"Dental San Lorenzo", addr:"Aguajitos 1325, Cabo San Lucas, B.C.S.", rating:"5.0 (67)", phone:"+526241540298", place:"ChIJ25-VeGJLr4YR_DHeDtTiySY", ig:null, fb:null},
+    {name:"Identist Clínica Dental", addr:"Plaza Guamuchil, Cabo San Lucas, B.C.S.", rating:"4.9 (48)", phone:"+526243209212", place:"ChIJ_8lqw2tLr4YR-K_DaqKJ7ks", ig:null, fb:null},
+    {name:"Dent-All", addr:"Ignacio Zaragoza 1310, Centro, San José del Cabo, B.C.S.", rating:"4.9 (69)", phone:"+529512729804", place:"ChIJTSaSa51Qr4YRlwTrqjRMnFY", ig:null, fb:null},
+    {name:"CalaDent Clínica Dental", addr:"Plaza Hacienda San José, Centro, San José del Cabo, B.C.S.", rating:"5.0 (127)", phone:"+526241857212", place:"ChIJ2XeZWzNRr4YRiS4R3w6ieWI", ig:null, fb:null},
+    {name:"California Dental", addr:"Blvd. Los Agaves, Monte Real, San José del Cabo, B.C.S.", rating:"5.0 (81)", phone:"+526241797268", place:"ChIJ3zlfMJ1Qr4YRhKDMXZxYwJc", ig:null, fb:null},
+    {name:"Dentop Clínica Dental", addr:"P.º Malecón San José 538, Zona Hotelera, San José del Cabo, B.C.S.", rating:"4.8 (58)", phone:"+526241052152", place:"ChIJTXehWYxQr4YRqMJ1njxxcHQ", ig:null, fb:null},
+    {name:"Clínica OrtoDent", addr:"Av Baja California 5022, El Zacatal, San José del Cabo, B.C.S.", rating:"4.9 (50)", phone:"+526241423134", place:"ChIJ72-vildar4YRCr_E8KgRcCo", ig:null, fb:null},
+    {name:"Clínica Dental Araiza", addr:"Guillermo Prieto 415, Zona Central, La Paz, B.C.S.", rating:"4.4 (52)", phone:"+526121764788", place:"ChIJuVZty1rTr4YRBAZSoPeyOhI", ig:null, fb:null},
+    {name:"Oral Health — Clínica de Especialidades", addr:"Gral Manuel Márquez de León 1140, La Paz, B.C.S.", rating:"4.9 (47)", phone:"+526121362486", place:"ChIJv09EFOjTr4YR_TucQMDz4d0", ig:null, fb:null},
+    {name:"Dentsalud Clínica Dental Integral", addr:"Gama Secundaria 1995, Donceles 28, La Paz, B.C.S.", rating:"4.9 (73)", phone:"+526121207811", place:"ChIJq6qquiXTr4YRehAr5ia6LJc", ig:null, fb:null},
+    {name:"Clínica Dental Cosmedent", addr:"Calle Ignacio Altamirano 222, Zona Central, La Paz, B.C.S.", rating:"4.7 (58)", phone:"+526121255304", place:"ChIJAQCkmFzTr4YRf6dWjjsdn-s", ig:null, fb:null},
+    {name:"Golden Dental by Dr. Andrés Hernández", addr:"Ignacio Allende 895, Zona Central, La Paz, B.C.S.", rating:"4.8 (25)", phone:"+526121978566", place:"ChIJHaFrBDXTr4YRDs94LR8zUTI", ig:null, fb:null},
+  ],
+  gym:[
+    {name:"Hustle Fitness", addr:"Plaza Corner Center, Av. Huayacán, Cancún, Q.R.", rating:"5.0 (113)", phone:"+529982045530", place:"ChIJe1GQcggrTI8RIhap62_fjOY", ig:null, fb:null},
+    {name:"Body Building Gym", addr:"Av. las Torres SM 509, Cancún, Q.R.", rating:"4.2 (170)", phone:"+529983641651", place:"ChIJl3YMUaIrTI8RGnC3yI5b8vk", ig:null, fb:null},
+    {name:"Neo Sport Gym Cancún", addr:"Plaza Paseos Kabah, SM 13, Cancún, Q.R.", rating:"4.7 (183)", phone:"+529983960129", place:"ChIJ714rYrsrTI8RbY5gIOe_KZk", ig:null, fb:null},
+    {name:"Fit&Fun Cancún", addr:"Blvd. Kukulcán, Zona Hotelera, Cancún, Q.R.", rating:"5.0 (568)", phone:"+525580425748", place:"ChIJl2wmLQEpTI8R-qdfM2SC32c", ig:null, fb:null},
+    {name:"Evolve", addr:"Calle 24 Nte, Playa del Carmen, Q.R.", rating:"4.3 (693)", phone:"+529848030986", place:"ChIJNS1p8i5DTo8RIU5fnO7iQf4", ig:null, fb:null},
+    {name:"World Gym Playa del Carmen", addr:"Quinta Avenida esq. Constituyentes, Playa del Carmen, Q.R.", rating:"4.0 (146)", phone:"+528112289483", place:"ChIJaWd5zm5DTo8RtA0WodHSMas", ig:null, fb:null},
+    {name:"The Gym Playa del Carmen", addr:"1a Av. Norte 255, Centro, Playa del Carmen, Q.R.", rating:"4.4 (352)", phone:"+529848732098", place:"ChIJ7dTWSS5DTo8Rc34QNMuaiAg", ig:null, fb:null},
+    {name:"Gym Black Fit", addr:"Av. Constituyentes esq. Carretera Federal, Playa del Carmen, Q.R.", rating:"4.8 (54)", phone:"+525583487505", place:"ChIJ2R4dm6lDTo8Rj2nVnHAKmCg", ig:null, fb:null},
+    {name:"La Force Fitness Club", addr:"Calle 38 Nte, Playa del Carmen, Q.R.", rating:"4.1 (94)", phone:"+529843930623", place:"ChIJy6wPC9JDTo8RXUMPWiS4Gws", ig:null, fb:null},
+    {name:"Rooftop Fitness Center", addr:"C. Coba, Tulum, Q.R.", rating:"4.3 (77)", phone:"+529843107281", place:"ChIJUxvhqUvRT48RTvUNm6EpTOA", ig:null, fb:null},
+    {name:"Star Fit Gym", addr:"Calle Palenque, La Veleta, Tulum, Q.R.", rating:"4.1 (313)", phone:"+529984020704", place:"ChIJS_K5iKPXT48RRl547xLttho", ig:null, fb:null},
+    {name:"Goat Gym Tulum", addr:"Av. Tulum, Tulum Centro, Tulum, Q.R.", rating:"4.5 (92)", phone:"+529842358420", place:"ChIJfw-4oxPRT48RF5iPXnflOws", ig:null, fb:null},
+    {name:"Evolve Fitness Club Tulum", addr:"Av. Satélite, Tulum Centro, Tulum, Q.R.", rating:"3.9 (284)", phone:"+529842182282", place:"ChIJV2EQJ1TRT48RMUbHKk4IzI0", ig:null, fb:null},
+    {name:"Arena Fitness Tulum", addr:"Calle 31, Col. Tumben Kaa, Tulum, Q.R.", rating:"5.0 (14)", phone:"+529983425406", place:"ChIJ5ed2bU7XT48R3c060lxdpAM", ig:null, fb:null},
+  ],
+  eventos:[
+    {name:"Terraza Chapalita", addr:"Av Inglaterra 3261, Vallarta Sur, Guadalajara, Jal.", rating:"4.5 (468)", phone:"+523331212020", place:"ChIJs4wuKHuuKIQRhiY3sJIv-lM", ig:null, fb:null},
+    {name:"Edén Benavento", addr:"Av. A. López Mateos Sur 2550, Guadalajara, Jal.", rating:"4.8 (1,172)", phone:"+523331885845", place:"ChIJ586dVKesKIQRVUE3tF45bfo", ig:null, fb:null},
+    {name:"Terraza Evelia — Salón de Eventos", addr:"Gral. Genovevo Rivas Guillén 564, Guadalajara, Jal.", rating:"4.7 (49)", phone:"+523312515324", place:"ChIJ_wOa9D2xKIQR8Q-QrgqWAw0", ig:null, fb:null},
+    {name:"Casa Américas", addr:"Arista esq. Av. de las Américas, Guadalajara, Jal.", rating:"4.5 (566)", phone:"+523336151973", place:"ChIJEe4Blz2uKIQRjS32xphu1Gw", ig:null, fb:null},
+    {name:"Mansión Magnolia", addr:"Calle Francisco I. Madero 636, Guadalajara, Jal.", rating:"4.8 (923)", phone:"+523336143396", place:"ChIJe3-UZPyxKIQRlMKbEzsUbF8", ig:null, fb:null},
+    {name:"Quinta Lilly Eventos", addr:"C. Francisco Villa 1145, Zapopan, Jal.", rating:"4.6 (456)", phone:"+523318705125", place:"ChIJ3y-2Ho2sKIQRonuaVMSaijA", ig:null, fb:null},
+    {name:"Akacia Terraza", addr:"Agua Prieta 100, El Campanario, Zapopan, Jal.", rating:"4.7 (829)", phone:"+523333011660", place:"ChIJaZ2GjJGsKIQRYw0L_J9qfWE", ig:null, fb:null},
+    {name:"Monet — Salón de Eventos", addr:"Av. Perif. Pte. Manuel Gómez Morín 3000, Zapopan, Jal.", rating:"4.8 (122)", phone:"+523340105707", place:"ChIJxZvOhg2tKIQRewRpQY0EK_Y", ig:null, fb:null},
+    {name:"Florida Eventos", addr:"Prol. Av. 5 De Mayo 6601, Zapopan, Jal.", rating:"4.7 (974)", phone:"+523336821130", place:"ChIJvWPtMtKoKIQRBXCXX0fvGUo", ig:null, fb:null},
+    {name:"Salón Cantera Las Fuentes", addr:"Manuel Gómez Morín Nte. 4901, Zapopan, Jal.", rating:"4.6 (204)", phone:"+523323840293", place:"ChIJm6ecsDmwKIQRnEeHXtpXvB4", ig:null, fb:null},
+    {name:"Casa Agave Eventos", addr:"C. Juárez 292, Centro, Tlaquepaque, Jal.", rating:"4.8 (242)", phone:"+523321547096", place:"ChIJUTKKe0yyKIQR_mTiW1kkjEg", ig:null, fb:null},
+    {name:"Terraza Las Camelias", addr:"C. José María Morelos 496, Tlaquepaque, Jal.", rating:"4.6 (1,303)", phone:"+523312922437", place:"ChIJXywyHUytKIQRH9pRYxtq-Zw", ig:null, fb:null},
+    {name:"Quinta La Exclusiva", addr:"Francisco Villa 1544, La Ladrillera, Tlaquepaque, Jal.", rating:"4.7 (582)", phone:"+523321148205", place:"ChIJmRgSDs-yKIQRcJo1lv7n5JE", ig:null, fb:null},
+    {name:"Salón de Eventos El Edén", addr:"Av. de las Rosas 66, Micaelita, Tlaquepaque, Jal.", rating:"4.6 (376)", phone:"+523328646000", place:"ChIJI3Gj6MKyKIQRxUpLjwrSIU8", ig:null, fb:null},
+    {name:"Romana Eventos", addr:"C. del Parque 7, Lindavista, Tlaquepaque, Jal.", rating:"4.5 (488)", phone:"+523319171817", place:"ChIJGYp88ruzKIQRP1wYJbTBFuI", ig:null, fb:null},
+  ],
+  gotcha:[
+    {name:"Gotcha CQB", addr:"C. de las Pomas 17-A, La Tijera, Tlaquepaque, Jal.", rating:"4.5 (1,086)", phone:"+523310414875", place:"ChIJRW57NMSsKIQRUFhav8K766E", ig:null, fb:null},
+    {name:"Gotcha Nido del Águila Paintball", addr:"Av. Naciones Unidas, Zapopan, Jal.", rating:"4.6 (947)", phone:"+523331154507", place:"ChIJD8yaR9iuKIQRnC7dD6MHpFI", ig:null, fb:null},
+    {name:"Gotcha de Hidrogel — Gellyball", addr:"Juan Manuel Vallarta, Zapopan, Jal.", rating:"5.0 (34)", phone:"+523332354398", place:"ChIJJ5cfgFavKIQRr2f_63dvRK8", ig:null, fb:null},
+    {name:"Gotcha Explor", addr:"Av. del Servidor Público 1351-B, Zapopan, Jal.", rating:"4.4 (306)", phone:"+523313714776", place:"ChIJPyZfWNiuKIQRwUiYJATGcJo", ig:null, fb:null},
+    {name:"Ultimate Gotcha", addr:"Av. Río Nilo 7650, Tonalá, Jal.", rating:"4.5 (396)", phone:"+523338452165", place:"ChIJaRJGI4ezKIQRRRv5-dAJJkk", ig:null, fb:null},
+  ],
+  marketing:[
+    {name:"GMB Start — Agencia de Marketing Digital", addr:"Mojarra Retorno 9, Cancún, Q.R.", rating:"4.8 (19)", phone:"+526563740300", place:"ChIJESS3V4IrTI8RT5BFAeyDV90", ig:null, fb:null},
+    {name:"BWE Agency", addr:"Arbolada Sur 20, Cancún, Q.R.", rating:"4.7 (92)", phone:"+525538772752", place:"ChIJzT07nPEqTI8Rtxb6S2Zp-Tg", ig:null, fb:null},
+    {name:"Tachuela Marketing", addr:"Av. Andrés Quintana Roo 98, Cancún, Q.R.", rating:"4.7 (35)", phone:"+529983524426", place:"ChIJH8c-kpErTI8RzXivvGr-qtM", ig:null, fb:null},
+    {name:"North Marketing", addr:"Tejón 43, Cancún, Q.R.", rating:"5.0 (17)", phone:"+529983513337", place:"ChIJAcghfwEsTI8RLghDiJ-ryn0", ig:null, fb:null},
+    {name:"PL Creative Studio", addr:"Palma del Mar, Av. Contoy SM 17, Cancún, Q.R.", rating:"5.0 (16)", phone:"+529982918409", place:"ChIJaU3ncr8rTI8RXi5LOif--h8", ig:null, fb:null},
+    {name:"Mercadata", addr:"C. Calderón de la Barca 76, Arcos Vallarta, Guadalajara, Jal.", rating:"4.9 (65)", phone:"+523310144124", place:"ChIJUWo_L_WsKIQRpuOzBD71qM8", ig:null, fb:null},
+    {name:"Holográfico — Agencia de Publicidad", addr:"Av Unión 163, Col. Americana, Guadalajara, Jal.", rating:"5.0 (28)", phone:"+523347894890", place:"ChIJdVO2EzKvKIQRhR_W6leWcr4", ig:null, fb:null},
+    {name:"GDL Digital", addr:"Av Faro 2350, Verde Valle, Guadalajara, Jal.", rating:"5.0 (25)", phone:"+523330273949", place:"ChIJt9s1gcSvKIQRT5wOLRvkPMY", ig:null, fb:null},
+    {name:"Blueberry — Agencia de Marketing y Publicidad", addr:"Av. Rubén Darío 586, Prados Providencia, Guadalajara, Jal.", rating:"5.0 (39)", phone:"+523339473616", place:"ChIJhdBoUgyvKIQRaJk-u70k4Eg", ig:null, fb:null},
+    {name:"Caragu — Agencia de IA Marketing", addr:"Av Montevideo 2661, Providencia, Guadalajara, Jal.", rating:"4.9 (33)", phone:"+523324568110", place:"ChIJVVXFlBGvKIQRJMwrLtD9T-M", ig:null, fb:null},
+    {name:"AR-FX Agencia de Marketing Digital", addr:"Calle 11 Sur, Ejidal, Playa del Carmen, Q.R.", rating:"4.7 (64)", phone:"+529841918498", place:"ChIJzVUOp5pDTo8Recy6fZKbOUc", ig:null, fb:null},
+    {name:"Mercurio Digital Mkt", addr:"10 Avenida Sur, Playacar, Playa del Carmen, Q.R.", rating:"5.0 (30)", phone:"+529842469524", place:"ChIJ4U-Cm69DTo8RlPe7CNGKV4M", ig:null, fb:null},
+    {name:"Neuromarketing Solutions", addr:"Plaza Paraíso Caribe, Playacar, Playa del Carmen, Q.R.", rating:"5.0 (16)", phone:"+529842698026", place:"ChIJTUUy6QBDTo8RLtoM-mFKo-g", ig:null, fb:null},
+    {name:"Mermelada de Ideas — Agencia de Publicidad", addr:"Privada Punta Nizuc, Playa del Carmen, Q.R.", rating:"5.0 (7)", phone:"+529841968381", place:"ChIJ20rdOoRDTo8RPc6PLWU0yGo", ig:null, fb:null},
+    {name:"Ovnideas | Marketing Digital", addr:"Gaviotas Av 40, Playa del Carmen, Q.R.", rating:"4.8 (6)", phone:"+529984936348", place:"ChIJD5vBlEtDTo8RTx4rWn5Lh2o", ig:null, fb:null},
+  ],
+};
+
+const tabsEl = document.getElementById('tabs');
+const sectionsEl = document.getElementById('sections');
+const searchBox = document.getElementById('searchBox');
+let activeCat = 'all';
+let searchTerm = '';
+
+function waLink(phone){ return 'https://wa.me/' + phone.replace(/[^0-9]/g,''); }
+function telLink(phone){ return 'tel:' + phone; }
+function mapsLink(placeId){ return 'https://www.google.com/maps/place/?q=place_id:' + placeId; }
+function socialLink(b, cityLabel){
+  if(b.ig) return { url:'https://instagram.com/'+b.ig, found:true };
+  if(b.fb) return { url:'https://facebook.com/'+b.fb, found:true };
+  return { url:'https://www.google.com/search?q='+encodeURIComponent(b.name+' '+cityLabel+' instagram facebook'), found:false };
+}
+
+function renderTabs(){
+  let totalCount = Object.values(DATA).reduce((a,l)=>a+l.length,0);
+  document.getElementById('stat-total').textContent = totalCount;
+
+  let html = `<div class="tab ${activeCat==='all'?'active':''}" data-cat="all"><span class="sw" style="background:var(--text)"></span>Todos</div>`;
+  CATS.forEach(c=>{
+    html += `<div class="tab ${activeCat===c.id?'active':''}" data-cat="${c.id}"><span class="sw" style="background:${c.color}"></span>${c.label} (${DATA[c.id].length})</div>`;
+  });
+  tabsEl.innerHTML = html;
+  tabsEl.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      activeCat = t.dataset.cat;
+      renderTabs();
+      renderSections();
+    });
+  });
+}
+
+function renderSections(){
+  const cats = activeCat === 'all' ? CATS : CATS.filter(c=>c.id===activeCat);
+  let html = '';
+  let totalShown = 0;
+  cats.forEach(c=>{
+    let list = DATA[c.id];
+    if(searchTerm){
+      const t = searchTerm.toLowerCase();
+      list = list.filter(b => b.name.toLowerCase().includes(t) || b.addr.toLowerCase().includes(t));
+    }
+    if(list.length === 0) return;
+    totalShown += list.length;
+    html += `<div class="section-head">
+      <h2 style="color:${c.color}">${c.label}</h2>
+      <span class="count">${list.length} leads</span>
+      <span class="state-tag">${c.state}</span>
+    </div>
+    <div class="grid">`;
+    list.forEach(b=>{
+      const soc = socialLink(b, c.state);
+      html += `
+      <div class="card">
+        <div class="card-top">
+          <div class="biz-name">${b.name}</div>
+          <div class="badge" style="background:${c.color}">${c.short}</div>
+        </div>
+        <div class="rating">★ ${b.rating}</div>
+        <div class="addr">${b.addr}</div>
+        <div class="actions">
+          <a class="btn call" href="${telLink(b.phone)}">Llamar</a>
+          <a class="btn wa" href="${waLink(b.phone)}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn maps" href="${mapsLink(b.place)}" target="_blank" rel="noopener">Maps</a>
+          <a class="btn social ${soc.found?'found':'dim'}" href="${soc.url}" target="_blank" rel="noopener">${soc.found?'Redes ✓':'Buscar redes'}</a>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  if(totalShown === 0){
+    html = `<div class="empty-msg">Sin resultados para "${searchTerm}".</div>`;
+  }
+  sectionsEl.innerHTML = html;
+}
+
+searchBox.addEventListener('input', (e)=>{
+  searchTerm = e.target.value.trim();
+  renderSections();
+});
+
+renderTabs();
+renderSections();
+</script>
+
+</body>
+</html>
